@@ -134,7 +134,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 <style>
 .ov{border-top:1px solid var(--line)}
 .ov .ovw{padding-block:22px 34px}
-.cardb{border-top:1px solid var(--line);margin-top:8px}
+.cardb{border-top:1px solid var(--line);margin-top:8px}#card{scroll-margin-top:calc(var(--flth,64px) + env(safe-area-inset-top) - 14px)}
 .ovh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:6px}
 .ovh h2{font-size:15px;font-weight:600;margin:0}
 .ovh p{margin:0;font-size:12.5px;color:var(--mut)}
@@ -642,6 +642,7 @@ const shfImm0=null;const shfImm=on=>{$('shf').classList.toggle('imm',on);if(!on)
 $('shfFs').onclick=()=>{if($('shf').classList.contains('imm'))shfPanel(!$('shf').classList.contains('info'));else shfImm(true)};$('shfX').onclick=()=>shfImm(false);
 addEventListener('resize',()=>{if(!$('shf').hidden)shfPos()});
 $('card').addEventListener('click',e=>{if(e.target.closest('.cvl')&&FI[st.cur])openFiche(st.cur)});$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.cvl')&&FI[st.cur]){e.stopPropagation();openFiche(st.cur)}});
+{const fh=()=>{const f=document.querySelector('.flt');if(f)document.documentElement.style.setProperty('--flth',f.offsetHeight+'px')};fh();addEventListener('resize',fh)}
 $('mos').addEventListener('click',e=>{const b=e.target.closest('.mi');if(b)select(b.dataset.id,{top:true})});
 {const setV=v=>{const g=v==='grid';$('mos').hidden=!g;$('tw').hidden=v!=='list';$('shf').hidden=v!=='shelf';if(v!=='shelf')shfImm(false);else{const k=L.findIndex(r=>r.id==st.cur);if(k>=0)SI=k;requestAnimationFrame(()=>shfPos())}document.querySelectorAll('.vw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));try{localStorage.setItem('fjv2',v)}catch(e){}};document.querySelector('.vw').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)setV(b.dataset.v)});let v0='grid';try{v0=localStorage.getItem('fjv2')||'grid'}catch(e){};setV(v0)}
 $('tb').addEventListener('click',e=>{if(e.target.id==='clr')return clearF();const tr=e.target.closest('tr[data-id]');if(tr)select(tr.dataset.id,{top:true})});
