@@ -243,6 +243,8 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .shf.imm .shf-st{flex:none}.shf.imm:not(.info){padding-bottom:60px}.shf.imm .shf-cap{min-height:0}.shf.imm .si img{-webkit-box-reflect:below 2px linear-gradient(transparent 62%,rgba(255,255,255,.14))}
 .shf.imm .shf-x{display:block;position:absolute;top:18px;right:20px;font-size:13px;color:#bbb;padding:8px 12px}
 @media(max-width:700px){.shf{--cs:56vw}.shf.imm{--cs:min(42vh,70vw)}}
+.shf-st.drag .si{transition:none!important}.shf-st.drag{cursor:grabbing}
+@media(hover:none){.si img{-webkit-box-reflect:none!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}.si{transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .3s}}
 @media(prefers-reduced-motion:reduce){.si{transition:none}}
 @media(max-height:520px) and (orientation:landscape){.shf{--cs:min(40vh,34vw)}.shf.imm{--cs:min(57vh,40vw);justify-content:center;padding-top:0;padding-bottom:0!important}.shf.imm .shf-st{height:calc(var(--cs)*1.14)}.shf.imm .si{top:calc(var(--cs)*.06)}.shf.imm .shf-cap small{display:none}.shf.imm .shf-cap{gap:0}.shf.imm .shf-cap b{font-size:13px}.shf.imm .shf-cap span{font-size:11px}.shf.imm .shf-ctl{margin-top:5px;gap:6px}.shf.imm .shf-ctl button{padding:3px 10px;font-size:11px}.shf.imm .shf-ib,.shf.imm .shf-x{font-size:11px;padding:4px 10px}.shf.imm>*{flex-shrink:0}.shf.imm .shf-x{z-index:3;background:rgba(13,13,13,.7);border-radius:999px;border:1px solid rgba(255,255,255,.12)}.shf.imm.info{--cs:min(24vh,22vw);padding-top:2vh;justify-content:flex-start}.shf.imm .shf-pn{height:64vh}.shf.imm.info .shf-ib{bottom:auto;top:10px;left:20px;transform:none;z-index:4;background:rgba(13,13,13,.7)}.shf-cap{min-height:0}.shf-cap b{font-size:16px}.shf-ctl{margin-top:8px}.shf.imm .shf-x{top:10px}.card .cv{max-width:min(300px,62vh)!important}.dh img{width:72px;height:72px}}
 #mos[hidden],#tw[hidden]{display:none!important}
@@ -604,11 +606,14 @@ $('thr').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)ret
 $('stat').addEventListener('click',e=>{if(e.target.id==='rst')return clearF();const b=e.target.closest('[data-t]');if(b){st.t=st.t!==''&&st.t==b.dataset.t?'':+b.dataset.t;update()}});
 let SI=0,shfT=null;
 function shfBuild(){const st0=$('shfSt');if(!st0)return;st0.innerHTML=L.map((r,i)=>`<button type="button" class="si" data-i="${i}" tabindex="-1" aria-label="${esc(r.t)} · ${esc(r.a)}"><img src="${CV(r.id)}" alt="" draggable="false"></button>`).join('');const k=L.findIndex(r=>r.id==st.cur);SI=k>=0?k:0;shfPos()}
-function shfPos(){const it=$('shfSt').children,W=$('shfSt').querySelector('.si')?.offsetWidth||260;for(let i=0;i<it.length;i++){const o=i-SI,a=Math.abs(o),sg=Math.sign(o),el=it[i];
- el.style.transform=o===0?'translateX(-50%) translateZ(140px)':`translateX(calc(-50% + ${sg*(W*.62+(a-1)*W*.2)}px)) rotateY(${-sg*60}deg)`;
- el.style.zIndex=200-a;el.style.opacity=a>8?0:1;el.style.pointerEvents=a>8?'none':'';el.classList.toggle('c',o===0);if(a<=5&&!el.dataset.hd){el.dataset.hd=1;const im=el.querySelector('img'),id=L[i].id,p=new Image();p.onload=()=>{im.src=p.src};p.src='hd/'+id+'.jpg'}}
- if($('shf').classList.contains('info'))shfInfo();const r=L[SI];$('shfCap').innerHTML=r?`<b>${esc(r.t)}</b><span>${esc(r.a)}${r.y?' · '+r.y:''}</span><small>${SI+1} / ${L.length}</small>`:'<span>Aucun disque ne correspond.</span>'}
-function shfInfo(){const r=L[SI],b=$('shfPnB');if(!r){b.innerHTML='';return}
+let shfCapI=-1;
+function shfPos(F){const f=F==null?SI:F,it=$('shfSt').children,W=$('shfSt').querySelector('.si')?.offsetWidth||260,ci=Math.round(f);for(let i=0;i<it.length;i++){const o=i-f,a=Math.abs(o),sg=Math.sign(o),el=it[i],t=Math.min(a,1);
+ const x=a<1?sg*W*.62*a:sg*(W*.62+(a-1)*W*.2);
+ el.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${140*(1-t)}px) rotateY(${-sg*60*t}deg)`;
+ el.style.zIndex=200-Math.round(a*10);el.style.opacity=a>8?0:1;el.style.pointerEvents=a>8?'none':'';el.classList.toggle('c',i===ci);if(a<=5&&!el.dataset.hd){el.dataset.hd=1;const im=el.querySelector('img'),id=L[i].id,p=new Image();p.onload=()=>{im.src=p.src};p.src='hd/'+id+'.jpg'}}
+ if(F!=null&&ci===shfCapI)return;shfCapI=ci;
+ if($('shf').classList.contains('info'))shfInfo(ci);const r=L[ci];$('shfCap').innerHTML=r?`<b>${esc(r.t)}</b><span>${esc(r.a)}${r.y?' · '+r.y:''}</span><small>${ci+1} / ${L.length}</small>`:'<span>Aucun disque ne correspond.</span>'}
+function shfInfo(k){const r=L[k??SI],b=$('shfPnB');if(!r){b.innerHTML='';return}
  const fd=d=>d?Math.floor(d/60)+':'+String(d%60).padStart(2,'0'):'';
  const tr=(r.tr||[]).map(([p,t,d,h,a])=>h?`<li class="th"><b>${esc(t)}</b></li>`:`<li><span class="tp">${esc(p||'')}</span><span class="tt2">${esc(t)}${a?` <em>${esc(a)}</em>`:''}</span><span class="td tn">${fd(d)}</span></li>`).join('');
  b.innerHTML=`<div class="pn1"><h3>${esc(r.t)}</h3><p class="pnby">${esc(r.a)}</p><dl class="facts"><dt>Année</dt><dd>${esc(String(FI[r.id]?.orig||r.y||'—'))}</dd><dt>Label</dt><dd>${esc((r.lab||'—')+(r.cat?' · '+r.cat:''))}</dd><dt>Pressage</dt><dd>${esc([CFR[r.c]||r.c,r.y].filter(Boolean).join(', ')||'—')}</dd></dl>${FI[r.id]?'<button type="button" class="pnf ibtn" id="shfF2" aria-label="Lire la fiche" title="Lire la fiche"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button>':''}</div>
@@ -621,7 +626,13 @@ $('shfIb').onclick=()=>shfPanel(!$('shf').classList.contains('info'));$('shfPnB'
 $('shfPrev').onclick=()=>shfGo(SI-1);$('shfNext').onclick=()=>shfGo(SI+1);
 let shfAcc=0,shfDrag=false;
 $('shfSt').addEventListener('wheel',e=>{const imm=$('shf').classList.contains('imm');const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(imm?e.deltaY:0);if(!d)return;e.preventDefault();shfAcc+=d;while(Math.abs(shfAcc)>=50){const s1=Math.sign(shfAcc);shfAcc-=s1*50;shfGo(SI+s1)}},{passive:false});
-{let x0=null,moved=0;$('shfSt').addEventListener('pointerdown',e=>{x0=e.clientX;moved=0;shfDrag=false});addEventListener('pointermove',e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>=60){const s1=-Math.sign(dx);shfGo(SI+s1);x0=e.clientX;moved++;shfDrag=true}});addEventListener('pointerup',()=>{x0=null;setTimeout(()=>shfDrag=false,0)})}
+{let x0=null,f0=0,f=0,lx=0,lt=0,v=0,moved=0;const st0=$('shfSt'),unit=()=>(st0.querySelector('.si')?.offsetWidth||260)*.38;
+ st0.addEventListener('pointerdown',e=>{if(e.button>0)return;x0=lx=e.clientX;lt=performance.now();f0=f=SI;v=0;moved=0;shfDrag=false});
+ addEventListener('pointermove',e=>{if(x0==null)return;const dx=e.clientX-x0;if(!shfDrag&&Math.abs(dx)<6)return;if(!shfDrag){shfDrag=true;st0.classList.add('drag');try{st0.setPointerCapture(e.pointerId)}catch(_){}}
+  const now=performance.now(),dt=Math.max(1,now-lt);v=.8*v+.2*((e.clientX-lx)/dt);lx=e.clientX;lt=now;
+  f=Math.max(-.35,Math.min(L.length-.65,f0-dx/unit()));shfPos(f)},{passive:true});
+ const end=()=>{if(x0==null)return;x0=null;if(!shfDrag)return;st0.classList.remove('drag');const tgt=Math.round(f-v*220/unit());shfGo(tgt);setTimeout(()=>shfDrag=false,0)};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end)}
 const shfImm0=null;const shfImm=on=>{$('shf').classList.toggle('imm',on);if(!on)shfPanel(false);document.documentElement.style.overflow=on?'hidden':'';$('shfFs').textContent=on?'Infos':'Plein écran';requestAnimationFrame(shfPos);if(on)$('shfSt').focus()};
 $('shfFs').onclick=()=>{if($('shf').classList.contains('imm'))shfPanel(!$('shf').classList.contains('info'));else shfImm(true)};$('shfX').onclick=()=>shfImm(false);
 addEventListener('resize',()=>{if(!$('shf').hidden)shfPos()});
