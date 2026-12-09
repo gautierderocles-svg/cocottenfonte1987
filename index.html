@@ -223,13 +223,16 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .shf-cap button{margin-top:8px;font-size:13px;padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--bg,#fff)}
 .shf-ctl{display:flex;justify-content:center;gap:8px;margin-top:14px}.shf-ctl button{font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
 .shf-x,.shf-ib,.shf-pn{display:none}
+.shf.imm.info .shf-ib{display:none!important}
+.shf-tab{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:8px 0 6px;background:rgba(22,22,22,.96);color:#aaa;font-size:11.5px;letter-spacing:.02em;cursor:pointer}
+.shf-tab i{display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.28)}.shf-tab:hover{color:#eee}.shf-tab:hover i{background:rgba(255,255,255,.5)}
 .shf.imm .shf-st,.shf.imm .shf-cap{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .shf.imm.info{--cs:min(calc((100vh - min(44vh,380px)) * .52),40vw);justify-content:flex-start;padding-top:3vh}.shf.imm.info .shf-cap,.shf.imm.info .shf-ctl{opacity:0;pointer-events:none}
 .shf.imm.info .shf-ib{display:block;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;font-size:12.5px;color:#cfcfcf;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
 .shf.imm.info .shf-ib{bottom:calc(min(44vh,380px) + 12px)}
 .shf.imm .shf-pn{display:block;position:absolute;left:0;right:0;bottom:0;height:min(44vh,380px);z-index:2;background:rgba(22,22,22,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.1);transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.7,.2,1);overflow:auto}
 .shf.imm.info .shf-pn{transform:none}
-.shf-pnb{max-width:1100px;margin:0 auto;padding:26px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 48px;text-align:left;user-select:text}
+.shf-pnb{max-width:1100px;margin:0 auto;padding:10px 32px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 48px;text-align:left;user-select:text}
 .pnt h4{font-size:12.5px;font-weight:500;color:var(--mut);margin:4px 0 10px;text-transform:none}
 .tl3{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}.tl3 li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);break-inside:avoid;font-size:14px}
 .tl3 .tp{color:var(--mut);font-size:12.5px}.tl3 .td{color:var(--mut);font-size:12.5px}.tl3 em{font-style:normal;color:var(--mut)}.tl3 li.th{display:block;color:var(--mut);font-size:12.5px;padding-top:10px}
@@ -260,7 +263,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
  <div class="stat" id="stat"></div>
  <div class="vw" role="group" aria-label="Affichage"><button type="button" data-v="grid" aria-pressed="true">Mosaïque</button><button type="button" data-v="shelf" aria-pressed="false">Étagère</button><button type="button" data-v="list" aria-pressed="false">Liste</button></div>
  <div class="mos" id="mos"></div>
- <div class="shf" id="shf" hidden><div class="shf-st" id="shfSt" tabindex="0" aria-label="Étagère de disques, flèches gauche et droite pour parcourir"></div><div class="shf-cap" id="shfCap" aria-live="polite"></div><div class="shf-ctl"><button type="button" id="shfPrev" aria-label="Disque précédent">←</button><button type="button" id="shfFs">Plein écran</button><button type="button" id="shfNext" aria-label="Disque suivant">→</button></div><button type="button" class="shf-x" id="shfX">Fermer ✕</button><button type="button" class="shf-ib" id="shfIb" aria-expanded="false">Infos</button><div class="shf-pn" id="shfPn" aria-hidden="true"><div class="shf-pnb" id="shfPnB"></div></div></div>
+ <div class="shf" id="shf" hidden><div class="shf-st" id="shfSt" tabindex="0" aria-label="Étagère de disques, flèches gauche et droite pour parcourir"></div><div class="shf-cap" id="shfCap" aria-live="polite"></div><div class="shf-ctl"><button type="button" id="shfPrev" aria-label="Disque précédent">←</button><button type="button" id="shfFs">Plein écran</button><button type="button" id="shfNext" aria-label="Disque suivant">→</button></div><button type="button" class="shf-x" id="shfX">Fermer ✕</button><button type="button" class="shf-ib" id="shfIb" aria-expanded="false">Infos</button><div class="shf-pn" id="shfPn" aria-hidden="true"><button type="button" class="shf-tab" id="shfTab" aria-label="Masquer les infos"><i></i><span>Masquer</span></button><div class="shf-pnb" id="shfPnB"></div></div></div>
  <div class="tw" id="tw" hidden><div id="hlb"></div><table class="tbl">
   <thead><tr id="thr">
    <th data-s="title"><button type="button">Titre <i></i></button></th>
@@ -622,7 +625,7 @@ const shfPanel=on=>{const sh=$('shf');sh.classList.toggle('info',on);$('shfPn').
 function shfGo(i){if(!L.length)return;SI=Math.max(0,Math.min(L.length-1,i));shfPos();clearTimeout(shfT);shfT=setTimeout(()=>{if(L[SI]&&L[SI].id!=st.cur)select(L[SI].id)},260)}
 $('shfSt').addEventListener('click',e=>{if(shfDrag)return;const b=e.target.closest('.si');if(!b)return;const i=+b.dataset.i;if(!$('shf').classList.contains('imm')){SI=i;shfPos();clearTimeout(shfT);select(L[i].id,{top:true});return}if(i!==SI)shfGo(i);else{select(L[i].id);if(FI[L[i].id])openFiche(L[i].id)}});
 $('shfCap').addEventListener('click',e=>{if(e.target.closest('#shfF')){select(L[SI].id);openFiche(L[SI].id)}});
-$('shfIb').onclick=()=>shfPanel(!$('shf').classList.contains('info'));$('shfPnB').addEventListener('click',e=>{if(e.target.closest('#shfF2')&&L[SI]){select(L[SI].id);openFiche(L[SI].id)}});
+$('shfTab').onclick=()=>shfPanel(false);$('shfIb').onclick=()=>shfPanel(!$('shf').classList.contains('info'));$('shfPnB').addEventListener('click',e=>{if(e.target.closest('#shfF2')&&L[SI]){select(L[SI].id);openFiche(L[SI].id)}});
 $('shfPrev').onclick=()=>shfGo(SI-1);$('shfNext').onclick=()=>shfGo(SI+1);
 let shfAcc=0,shfDrag=false;
 $('shfSt').addEventListener('wheel',e=>{const imm=$('shf').classList.contains('imm');const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(imm?e.deltaY:0);if(!d)return;e.preventDefault();shfAcc+=d;while(Math.abs(shfAcc)>=50){const s1=Math.sign(shfAcc);shfAcc-=s1*50;shfGo(SI+s1)}},{passive:false});
