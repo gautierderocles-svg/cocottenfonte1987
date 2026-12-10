@@ -77,11 +77,17 @@ setTimeout(end,3900);})();
 .srch input:focus{outline:none;border-color:var(--ink);background:var(--bg)}
 .srch svg{position:absolute;left:12px;top:12px;color:var(--mut)}
 .srch kbd{position:absolute;right:10px;top:10px;font:12px "Inter Tight";color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg)}
+.srch input::-webkit-search-cancel-button,.srch input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.srch .qx{position:absolute;right:9px;top:50%;width:24px;height:24px;margin-top:-12px;display:none;place-items:center;border-radius:50%;color:var(--mut);background:var(--line)}
+.srch .qx svg{position:static;color:inherit}
+.srch .qx:hover{color:var(--ink)}
+.srch input:not(:placeholder-shown)~.qx{display:grid}
+.srch input:not(:placeholder-shown)~kbd{display:none}
 @media(max-width:700px){.srch{max-width:none;margin-left:0;order:3;flex-basis:100%}.srch kbd{display:none}}
 </style>
 <header class="w top">
  <div class="figs" id="figs"></div>
- <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Artiste, titre, label, style…" aria-label="Rechercher" autocomplete="off"><kbd>/</kbd></label>
+ <label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Artiste, titre, label, style…" aria-label="Rechercher" autocomplete="off"><button type="button" id="qx" class="qx" aria-label="Effacer la recherche"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button><kbd>/</kbd></label>
 </header>
 
 <style>
@@ -632,6 +638,7 @@ $('dec').addEventListener('change',e=>{st.dec=e.target.value;update()});
 /* events */
 const clearF=()=>{Object.assign(st,{q:'',g:'',dec:'',t:''});$('q').value='';update()};
 $('q').addEventListener('input',e=>{st.q=e.target.value;update()});
+$('qx').addEventListener('click',e=>{e.preventDefault();st.q='';$('q').value='';update();$('q').focus()});
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){st.g=c.dataset.g;update()}});
 $('thr').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const s=th.dataset.s;if(st.sort===s)st.dir*=-1;else{st.sort=s;st.dir=(s==='value'||s==='year'||s==='demand')?-1:1}filter();renderList(true);select(st.cur)});
 $('stat').addEventListener('click',e=>{if(e.target.id==='rst')return clearF();const b=e.target.closest('[data-t]');if(b){st.t=st.t!==''&&st.t==b.dataset.t?'':+b.dataset.t;update()}});
