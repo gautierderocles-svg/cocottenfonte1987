@@ -421,6 +421,7 @@ const tc=v=>{const i=tier(v);return i<0?'var(--dim)':TIERS[i][3]};
 const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const st={q:'',g:'',dec:'',t:'',sort:'artist',dir:1,cur:null};
 try{Object.assign(st,JSON.parse(localStorage.getItem('fjord-v7')||'{}'))}catch(e){}
+Object.assign(st,{q:'',g:'',dec:'',t:''});try{history.scrollRestoration='manual'}catch(e){}
 const save=()=>{try{localStorage.setItem('fjord-v7',JSON.stringify(st))}catch(e){}};
 D.forEach(r=>r._s=norm([r.a,r.t,r.lab,r.cat,r.c,CFR[r.c],r.y,...r.g,...r.g.map(gf),...r.s].join(' ')));
 
@@ -680,7 +681,7 @@ addEventListener('resize',()=>{if(!$('shf').hidden)shfPos()});
 $('card').addEventListener('click',e=>{if(e.target.closest('.cvl')&&FI[st.cur])openFiche(st.cur)});$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.cvl')&&FI[st.cur]){e.stopPropagation();openFiche(st.cur)}});
 {const fh=()=>{const f=document.querySelector('.flt');if(f)document.documentElement.style.setProperty('--flth',f.offsetHeight+'px')};fh();addEventListener('resize',fh)}
 $('mos').addEventListener('click',e=>{const b=e.target.closest('.mi');if(b)select(b.dataset.id,{top:true})});
-{const setV=v=>{const g=v==='grid';$('mos').hidden=!g;$('tw').hidden=v!=='list';$('shf').hidden=v!=='shelf';if(v!=='shelf')shfImm(false);else{const k=L.findIndex(r=>r.id==st.cur);if(k>=0)SI=k;requestAnimationFrame(()=>shfPos())}document.querySelectorAll('.vw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));try{localStorage.setItem('fjv2',v)}catch(e){}};document.querySelector('.vw').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)setV(b.dataset.v)});let v0='grid';try{v0=localStorage.getItem('fjv2')||'grid'}catch(e){};setV(v0)}
+{const setV=v=>{const g=v==='grid';$('mos').hidden=!g;$('tw').hidden=v!=='list';$('shf').hidden=v!=='shelf';if(v!=='shelf')shfImm(false);else{const k=L.findIndex(r=>r.id==st.cur);if(k>=0)SI=k;requestAnimationFrame(()=>shfPos())}document.querySelectorAll('.vw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));try{localStorage.setItem('fjv2',v)}catch(e){}};document.querySelector('.vw').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)setV(b.dataset.v)});setV('grid')}
 $('tb').addEventListener('click',e=>{if(e.target.id==='clr')return clearF();const tr=e.target.closest('tr[data-id]');if(tr)select(tr.dataset.id,{top:true})});
 $('tb').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)select(tr.dataset.id,{top:true})}});
 $('drX').addEventListener('click',closeFiche);$('scrim').addEventListener('click',closeFiche);
