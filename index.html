@@ -16,7 +16,7 @@
 <title>Collection fjordrecords</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200&text=SKEUD&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@500&text=SKEUD&display=block" rel="stylesheet">
 <style>
 /* VOICE calm, precise tool; a collector's catalogue that is fast to use
    IDEA a library index card on top of its drawer: the card, then the index
@@ -42,29 +42,29 @@ button{background:none;border:0;padding:0;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="spl" aria-hidden="true"><div class="spw">SKEUD</div><div class="spr"></div></div>
+<div id="spl" aria-hidden="true"><div class="spb"><div class="spw">SKEUD</div><div class="spd"></div></div></div>
 <style>
-#spl{position:fixed;inset:0;z-index:9999;background:#e85d3a;overflow:hidden;transition:opacity .6s ease,visibility .6s;cursor:pointer}
+#spl{position:fixed;inset:0;z-index:9999;background:#f3ead8;overflow:hidden;transition:opacity .6s ease,visibility .6s;cursor:pointer}
 #spl.off{opacity:0;visibility:hidden}
-#spl .spr{position:absolute;left:50%;bottom:0;width:min(78vmin,520px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#1a1a1a 0 2px,#262626 2px 3px);transform:translate(-50%,100%)}
-#spl .spr::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#f3ead8}
-#spl.go .spr{animation:sprise 1.8s cubic-bezier(.25,.8,.25,1) .1s forwards}
-#spl .spw{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:200 clamp(34px,min(14vw,18vh),96px)/1 Jost,"Inter Tight",sans-serif;letter-spacing:.08em;padding-left:.08em;color:#f3ead8;white-space:nowrap;opacity:0}
-#spl.go2 .spw{animation:spo 1.8s ease forwards,sptr 2.8s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes sprise{to{transform:translate(-50%,50%)}}
+#spl .spb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 clamp(18px,min(7vw,9vh),44px)/1 "Lexend Zetta","Inter Tight",sans-serif;color:#1a1a1a}
+#spl .spw{white-space:nowrap;clip-path:inset(0 100% 0 0)}
+#spl .spd{position:absolute;left:0;top:calc(100% + 1em);width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#e85d3a;opacity:0}
+#spl.go .spw{animation:sprv 2.2s cubic-bezier(.45,0,.3,1) .6s forwards}
+#spl.go .spd{animation:spo .3s .35s forwards,spmv 2.2s cubic-bezier(.45,0,.3,1) .6s forwards,spct .8s ease-in-out 2.95s forwards}
 @keyframes spo{to{opacity:1}}
-@keyframes sptr{to{letter-spacing:.42em;padding-left:.42em}}
-@media (prefers-reduced-motion:reduce){#spl .spr{transform:translate(-50%,50%)}#spl .spw{opacity:1;letter-spacing:.42em;padding-left:.42em}}
+@keyframes sprv{to{clip-path:inset(0 0 0 0)}}
+@keyframes spmv{to{left:calc(100% - 7px)}}
+@keyframes spct{from{left:calc(100% - 7px)}to{left:calc(50% - 3.5px)}}
+@media (prefers-reduced-motion:reduce){#spl .spw{clip-path:none}#spl .spd{opacity:1;left:calc(50% - 3.5px)}}
 </style>
 <script>
 (function(){var s=document.getElementById('spl'),done=0;
 function end(){if(done)return;done=1;s.classList.add('off');setTimeout(function(){s.remove()},650)}
 s.addEventListener('click',end);
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(end,1400);return}
-requestAnimationFrame(function(){s.classList.add('go')});
-var go2=function(){s.classList.add('go2')},t=setTimeout(go2,1000);
-try{document.fonts.load('200 60px Jost','SKEUD').then(function(){clearTimeout(t);setTimeout(go2,600)})}catch(e){}
-setTimeout(end,3900);})();
+var go=function(){s.classList.add('go')},t=setTimeout(go,700);
+try{document.fonts.load('500 30px "Lexend Zetta"','SKEUD').then(function(){clearTimeout(t);go()})}catch(e){}
+setTimeout(end,4300);})();
 </script>
 
 <style>
