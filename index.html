@@ -700,8 +700,33 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Enter'&&inInput){$('q').blur();if(L.length)select(L[0].id,{top:true})}
 });
 update();
+addEventListener('DOMContentLoaded',()=>{const tb=$('qbar'),vb=v=>document.querySelector('.vw button[data-v="'+v+'"]'),ov=document.querySelector('.ov'),sm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function mark(){let k='grid';if(document.activeElement===$('q'))k='search';else if(ov&&ov.getBoundingClientRect().top<innerHeight*.55)k='stats';else if(!$('shf').hidden)k='shelf';tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===k))}
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+if(t==='search'){$('q').focus({preventScroll:true});scrollTo({top:0,behavior:sm()})}
+else if(t==='grid'){if($('mos').hidden)vb('grid').click();scrollTo({top:0,behavior:sm()})}
+else if(t==='shelf'){if($('shf').hidden)vb('shelf').click();requestAnimationFrame(()=>shfImm(true))}
+else if(t==='stats'){ov.scrollIntoView({behavior:sm(),block:'start'})}
+setTimeout(mark,60)});
+addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});$('q').addEventListener('focus',mark);$('q').addEventListener('blur',()=>setTimeout(mark,50));document.querySelector('.vw').addEventListener('click',()=>setTimeout(mark,30));mark()});
 }
+
+
+
 </script>
+<div class="tbsp" aria-hidden="true"></div>
+<nav class="tb" id="qbar" aria-label="Accès rapide"><button type="button" data-t="grid" aria-label="Collection"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><button type="button" data-t="shelf" aria-label="Étagère"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1"/><path d="M7 12a5 5 0 0 1 5-5"/><path d="M12 17a5 5 0 0 0 5-5"/></svg></button><button type="button" data-t="search" aria-label="Chercher"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></button><button type="button" data-t="stats" aria-label="Statistiques"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M4 15l4-6l4 2l4-5l4 4"/></svg></button></nav>
+<style>
+.tb,.tbsp{display:none}
+@media(max-width:700px){
+.tbsp{display:block;height:calc(58px + env(safe-area-inset-bottom))}
+.tb{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);border-top:1px solid var(--line)}
+.tb button{flex:1;height:56px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--mut);-webkit-tap-highlight-color:transparent;cursor:pointer}
+.tb button.on{color:var(--ink)}
+.tb button:active svg{transform:scale(.9)}
+.ov{scroll-margin-top:calc(var(--flth,64px) + env(safe-area-inset-top) + 8px)}
+}
+</style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));(()=>{let h=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)h=Date.now();else if(h&&Date.now()-h>600000)location.reload()})})()</script>
 </body>
 </html>
