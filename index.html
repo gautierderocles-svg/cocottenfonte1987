@@ -166,11 +166,11 @@ setTimeout(end,4700);})();
 </style>
 
 <style>
-.ov{border-top:1px solid var(--line)}
-.ov .ovw{padding-block:22px 34px}
+.ov{border-top:1px solid var(--ink)}
+.ov .ovw{padding-block:28px 34px}
 .cardb{border-top:1px solid var(--line);margin-top:8px}#card{scroll-margin-top:calc(var(--flth,64px) + env(safe-area-inset-top) - 14px)}
-.ovh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:6px}
-.ovh h2{font-size:15px;font-weight:600;margin:0}
+.ovh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:14px}
+.ovh h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0}
 .ovh p{margin:0;font-size:12.5px;color:var(--mut)}
 .sc{position:relative;height:clamp(260px,34vw,360px)}
 .sc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:manipulation}
@@ -706,7 +706,7 @@ tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(t==='search'){$('q').focus({preventScroll:true});scrollTo({top:0,behavior:sm()})}
 else if(t==='grid'){if($('mos').hidden)vb('grid').click();scrollTo({top:0,behavior:sm()})}
 else if(t==='shelf'){if($('shf').hidden)vb('shelf').click();requestAnimationFrame(()=>shfImm(true))}
-else if(t==='stats'){ov.scrollIntoView({behavior:sm(),block:'start'})}
+else if(t==='stats'){const f=document.querySelector('.flt'),h=ov.querySelector('h2'),off=f?(parseFloat(getComputedStyle(f).top)||0)+f.offsetHeight+20:20;scrollTo({top:scrollY+h.getBoundingClientRect().top-off,behavior:sm()})}
 setTimeout(mark,60)});
 addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});$('q').addEventListener('focus',mark);$('q').addEventListener('blur',()=>setTimeout(mark,50));document.querySelector('.vw').addEventListener('click',()=>setTimeout(mark,30));mark()});
 }
