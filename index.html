@@ -313,7 +313,7 @@ setTimeout(end,4700);})();
  </table></div>
 <style>
 .evo{border-top:1px solid var(--ink);padding-block:28px 64px}
-.evo h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
+.evo h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 22px}
 .evo .lede{font-size:14px;color:var(--mut);margin:0 0 22px;max-width:68ch}
 .eg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px}
 .ech{position:relative;height:240px}
@@ -338,7 +338,6 @@ setTimeout(end,4700);})();
 </section>
 <section class="evo" aria-label="Évolution de la collection">
  <h2>Évolution de la collection</h2>
- <p class="lede" id="evoL"></p>
  <div class="eg"><div class="ech"><svg id="esvg" role="img" aria-label="Nombre cumulé de disques dans le temps"></svg></div><div class="last"><h3>Derniers ajouts</h3><ol id="lastL"></ol></div></div>
 </section>
 </main>
@@ -570,8 +569,6 @@ function update(){filter();renderList(true);select(L.some(x=>x.id==st.cur)?st.cu
 const AD=[...D].filter(r=>r.added).sort((a,b)=>a.added.localeCompare(b.added));
 const dd=s=>new Date(s+'T12:00');
 const fmtD=s=>dd(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
-{const bym={};AD.forEach(r=>{const k=r.added.slice(0,7);bym[k]=(bym[k]||0)+1});const top=Object.entries(bym).sort((a,b)=>b[1]-a[1])[0];const mlab=dd(top[0]+'-15').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
-$('evoL').textContent=`Premier disque ajouté le ${fmtD(AD[0].added)}. ${top[1]} disques sur ${D.length} ont été ajoutés en ${mlab} : la courbe suivra désormais vos nouveaux achats.`;}
 $('lastL').innerHTML=[...AD].reverse().slice(0,7).map(r=>`<li><button type="button" data-id="${r.id}"><span>${esc(r.t)} <em>· ${esc(r.a)}</em></span><span class="tn">${fmtD(r.added)}</span></button></li>`).join('');
 const esvg=$('esvg');
 function drawEvo(){
