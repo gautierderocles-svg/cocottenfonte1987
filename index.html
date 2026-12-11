@@ -576,7 +576,7 @@ $('lastL').innerHTML=[...AD].reverse().slice(0,7).map(r=>`<li><button type="butt
 const esvg=$('esvg');
 function drawEvo(){
  const W=esvg.clientWidth,H=esvg.clientHeight;if(!W)return;
- const T0=new Date(2026,11,1,12).getTime(),t0=Math.min(T0,Math.max(T0,0)),now=new Date();now.setHours(12,0,0,0);const t1=Math.max(now.getTime(),dd(AD[AD.length-1].added).getTime());
+ const T0=AD.length>2?dd(AD[2].added).getTime()-864e5:dd(AD[0].added).getTime(),t0=Math.min(T0,Math.max(T0,0)),now=new Date();now.setHours(12,0,0,0);const t1=Math.max(now.getTime(),dd(AD[AD.length-1].added).getTime());
  const ml=34,mb=22,mt=10,X=t=>ml+(t-t0)/(t1-t0||1)*(W-ml-8),Y=n=>mt+(1-n/D.length)*(H-mt-mb);
  let s='';
  [0,Math.round(D.length/2),D.length].forEach(n=>{s+=`<line x1="${ml}" x2="${W}" y1="${Y(n)}" y2="${Y(n)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(n)+4}" text-anchor="end">${n}</text>`});
