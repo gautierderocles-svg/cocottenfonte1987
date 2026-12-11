@@ -701,8 +701,9 @@ document.addEventListener('keydown',e=>{
 });
 update();
 addEventListener('DOMContentLoaded',()=>{const tb=$('qbar'),vb=v=>document.querySelector('.vw button[data-v="'+v+'"]'),ov=document.querySelector('.ov'),sm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-function mark(){let k='grid';if(document.activeElement===$('q'))k='search';else if(ov&&ov.getBoundingClientRect().top<innerHeight*.55)k='stats';else if(!$('shf').hidden)k='shelf';tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===k))}
+function mark(){let k='grid';if($('shf').classList.contains('imm'))k='shelf';else if(document.activeElement===$('q'))k='search';else if(ov&&ov.getBoundingClientRect().top<innerHeight*.55)k='stats';else if(!$('shf').hidden)k='shelf';tb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===k))}
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+const imm=$('shf').classList.contains('imm');if(imm&&t==='shelf')return;if(imm)shfImm(false);
 if(t==='search'){$('q').focus({preventScroll:true});scrollTo({top:0,behavior:sm()})}
 else if(t==='grid'){if($('mos').hidden)vb('grid').click();scrollTo({top:0,behavior:sm()})}
 else if(t==='shelf'){if($('shf').hidden)vb('shelf').click();requestAnimationFrame(()=>shfImm(true))}
@@ -725,6 +726,10 @@ addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});$('q')
 .tb button.on{color:var(--ink)}
 .tb button:active svg{transform:scale(.9)}
 .ov{scroll-margin-top:calc(var(--flth,64px) + env(safe-area-inset-top) + 8px)}
+body:has(.shf.imm) .tb{z-index:26;background:#0d0d0d;border-top-color:#2a2a2a;-webkit-backdrop-filter:none;backdrop-filter:none}
+body:has(.shf.imm) .tb button{color:#7a7a7a}
+body:has(.shf.imm) .tb button.on{color:#f2f2f2}
+.shf.imm{bottom:calc(57px + env(safe-area-inset-bottom))!important}
 }
 </style>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));(()=>{let h=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)h=Date.now();else if(h&&Date.now()-h>600000)location.reload()})})()</script>
