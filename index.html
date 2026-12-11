@@ -576,12 +576,16 @@ $('lastL').innerHTML=[...AD].reverse().slice(0,7).map(r=>`<li><button type="butt
 const esvg=$('esvg');
 function drawEvo(){
  const W=esvg.clientWidth,H=esvg.clientHeight;if(!W)return;
- const T0=new Date(2026,9,1,12).getTime(),t0=Math.min(T0,Math.max(T0,0)),now=new Date();now.setHours(12,0,0,0);const t1=Math.max(now.getTime(),dd(AD[AD.length-1].added).getTime());
+ const T0=new Date(2026,11,1,12).getTime(),t0=Math.min(T0,Math.max(T0,0)),now=new Date();now.setHours(12,0,0,0);const t1=Math.max(now.getTime(),dd(AD[AD.length-1].added).getTime());
  const ml=34,mb=22,mt=10,X=t=>ml+(t-t0)/(t1-t0||1)*(W-ml-8),Y=n=>mt+(1-n/D.length)*(H-mt-mb);
  let s='';
  [0,Math.round(D.length/2),D.length].forEach(n=>{s+=`<line x1="${ml}" x2="${W}" y1="${Y(n)}" y2="${Y(n)}" stroke="var(--line)"/><text x="${ml-8}" y="${Y(n)+4}" text-anchor="end">${n}</text>`});
- const nm=Math.round((t1-t0)/2.63e9)+1,ms=W<380?Math.ceil(nm/4):W<620?Math.ceil(nm/8):Math.ceil(nm/14);
- for(let i=0,m=new Date(t0);m.getTime()<=t1;i++,m=new Date(m.getFullYear(),m.getMonth()+1,1,12)){const xx=X(m.getTime());s+=`<line x1="${xx}" x2="${xx}" y1="${H-mb}" y2="${H-mb+4}" stroke="var(--dim)"/>`;if(i%ms===0){const lab=m.toLocaleDateString('fr-FR',{month:'short'}).replace('.','')+(m.getMonth()===0||i===0?' '+m.getFullYear():'');s+=`<text x="${Math.max(ml+26,Math.min(W-16,xx))}" y="${H-4}" text-anchor="middle">${lab}</text>`}}
+ const DAY=864e5,span=(t1-t0)/DAY,unit=span<=45?'d':span<=200?'w':'m',ticks=[];
+ for(let m=new Date(t0);m.getTime()<=t1+1;){ticks.push(new Date(m));m=unit==='d'?new Date(m.getFullYear(),m.getMonth(),m.getDate()+1,12):unit==='w'?new Date(m.getFullYear(),m.getMonth(),m.getDate()+7,12):new Date(m.getFullYear(),m.getMonth()+1,1,12)}
+ const mo=m=>m.toLocaleDateString('fr-FR',{month:'short'}).replace('.','');
+ const fm=(m,i,prev)=>{const ny=i===0||(prev&&prev.getFullYear()!==m.getFullYear());if(unit==='m')return mo(m)+(ny?' '+m.getFullYear():'');if(unit==='w')return m.getDate()+' '+mo(m)+(ny?' '+m.getFullYear():'');const nm=i===0||(prev&&prev.getMonth()!==m.getMonth());return nm?m.getDate()+' '+mo(m)+(ny?' '+m.getFullYear():''):String(m.getDate())};
+ let lastR=-1e9,prevL=null;
+ ticks.forEach((m,i)=>{const xx=X(m.getTime());let lab=fm(m,i,prevL);const w=lab.length*6.4+8;let cx=Math.max(ml+w/2-6,Math.min(W-w/2,xx));const ok=cx-w/2>=lastR;s+=`<line x1="${xx}" x2="${xx}" y1="${H-mb}" y2="${H-mb+(ok?4:2)}" stroke="var(--dim)"/>`;if(ok){s+=`<text x="${cx}" y="${H-4}" text-anchor="middle">${lab}</text>`;lastR=cx+w/2;prevL=m}});
  const days={};let n=0;AD.forEach(r=>{if(dd(r.added).getTime()<t0)n++;else days[r.added]=(days[r.added]||0)+1});
  let d=`M${X(t0)} ${Y(n)}`;const n0=n;
  const pts=Object.entries(days).sort();pts.forEach(([k,c])=>{const x=X(dd(k).getTime());d+=` H${x} V${Y(n+c)}`;n+=c});d+=` H${X(t1)}`;
