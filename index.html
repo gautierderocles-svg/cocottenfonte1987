@@ -464,8 +464,8 @@ const ratio=r=>r.h?r.w/r.h:null;
 const LV=[[1,'Très recherché',4],[.5,'Recherché',3],[.2,'Demande moyenne',2],[0,'Courant',1]];
 const lvl=x=>x==null?null:LV.find(l=>x>=l[0]);
 const meter=n=>`<span class="meter" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
-const RS=D.map(ratio).filter(x=>x!=null),RMIN=Math.min(...RS),RMAX=Math.max(...RS);
-const rpos=x=>(Math.log(x)-Math.log(RMIN))/(Math.log(RMAX)-Math.log(RMIN))*100;
+const RS=D.map(ratio).filter(x=>x>0),RMIN=Math.min(...RS),RMAX=Math.max(...RS);
+const rpos=x=>(Math.log(Math.max(x,RMIN))-Math.log(RMIN))/(Math.log(RMAX)-Math.log(RMIN))*100;
 const nf=n=>n==null?'—':n.toLocaleString('fr-FR');
 const ord=n=>n===1?'1ᵉʳ':n+'ᵉ';
 function demand(r){
@@ -597,7 +597,7 @@ $('lastL').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if
 /* value x demand */
 const svg=$('svg');let pts=[];
 {const DEC=[...new Set(D.map(r=>r.y&&Math.floor(r.y/10)*10).filter(Boolean))].sort();$('dec').innerHTML+=DEC.map(d=>`<option value="${d}">Années ${String(d).slice(2)} (${D.filter(r=>r.y&&Math.floor(r.y/10)*10==d).length})</option>`).join('')}
-const SD=D.filter(r=>r.med!=null&&ratio(r)!=null);
+const SD=D.filter(r=>r.med!=null&&ratio(r)>0);
 const VMIN=Math.min(...SD.map(r=>r.med)),VMAX=Math.max(...SD.map(r=>r.med));
 const XA=Math.log(RMIN*.85),XB=Math.log(RMAX*1.15),YA=Math.log(VMIN*.55),YB=Math.log(VMAX*1.6);
 const XS=.5,YS=30;
