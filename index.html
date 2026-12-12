@@ -321,11 +321,12 @@ setTimeout(end,4700);})();
 .ech text{font:12px "Inter Tight",sans-serif;fill:var(--mut)}
 .last h3{font-size:13px;font-weight:500;color:var(--mut);margin:0 0 6px}
 .last ol{list-style:none;margin:0;padding:0}
-.last button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
-.last button span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.last button{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.last button img{width:38px;height:38px;object-fit:cover;display:block;border-radius:2px;background:var(--line)}
+.last button span:nth-of-type(1){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .last button em{font-style:normal;color:var(--mut)}
 .last button .tn{color:var(--mut);font-size:13px;white-space:nowrap}
-.last button:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
+.last button:hover span:nth-of-type(1){text-decoration:underline;text-underline-offset:3px}
 @media(max-width:820px){.eg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="card cardb" id="card" aria-live="polite" aria-label="Disque sélectionné"></section>
@@ -569,7 +570,7 @@ function update(){filter();renderList(true);select(L.some(x=>x.id==st.cur)?st.cu
 const AD=[...D].filter(r=>r.added).sort((a,b)=>a.added.localeCompare(b.added));
 const dd=s=>new Date(s+'T12:00');
 const fmtD=s=>dd(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
-$('lastL').innerHTML=[...AD].reverse().slice(0,7).map(r=>`<li><button type="button" data-id="${r.id}"><span>${esc(r.t)} <em>· ${esc(r.a)}</em></span><span class="tn">${fmtD(r.added)}</span></button></li>`).join('');
+$('lastL').innerHTML=[...AD].reverse().slice(0,7).map(r=>`<li><button type="button" data-id="${r.id}"><img src="${CV(r.id)}" alt="" loading="lazy" decoding="async"><span>${esc(r.t)} <em>· ${esc(r.a)}</em></span><span class="tn">${fmtD(r.added)}</span></button></li>`).join('');
 const esvg=$('esvg');
 function drawEvo(){
  const W=esvg.clientWidth,H=esvg.clientHeight;if(!W)return;
